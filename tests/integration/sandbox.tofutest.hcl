@@ -72,3 +72,42 @@ run "github_repository_ruleset_base" {
     error_message = "github_repository_ruleset.base.rules.pull_request.allowed_merge_methods should be exactly [\"squash\"]"
   }
 }
+
+# Workflow Repository Permissions
+run "github_workflow_repository_permissions_base" {
+  command = apply
+
+  # Verify variable wiring
+  assert {
+    condition = github_workflow_repository_permissions.base.repository == var.repository_name
+    error_message = "github_workflow_repository_permissions.base.repository should be equal to var.repository_name"
+  }
+
+  # Verify all the hardcodes
+  assert {
+    condition = github_workflow_repository_permissions.base.default_workflow_permissions == "read"
+    error_message = "github_workflow_repository_permissions.base.default_workflow_permissions should be equal to \"read\""
+  }
+
+  assert {
+    condition = github_workflow_repository_permissions.base.can_approve_pull_request_reviews == false
+    error_message = "github_workflow_repository_permissions.base.can_approve_pull_request_reviews should be equal to false"
+  }
+}
+
+# Repository Vulnerability Alerts
+run "github_repository_vulnerability_alerts_base" {
+  command = apply
+
+  # Verify variable wiring
+  assert {
+    condition = github_repository_vulnerability_alerts.base.repository == var.repository_name
+    error_message = "github_repository_vulnerability_alerts.base.repository should be equal to var.repository_name"
+  }
+
+  # Verify all the hardcodes
+  assert {
+    condition = github_repository_vulnerability_alerts.base.enabled == true
+    error_message = "github_repository_vulnerability_alerts.base.enabled should be equal to true"
+  }
+}
