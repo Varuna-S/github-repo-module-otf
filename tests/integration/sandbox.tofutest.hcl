@@ -1,7 +1,3 @@
-provider "github" {
-  owner = "Varuna-S"
-}
-
 variables {
   repository_name = "module-test-sandbox"
 }
