@@ -1,5 +1,5 @@
 variables {
-  repository_name = "module-test-sandbox"
+  repository_name = "test-sandbox"
 }
 
 # Repository Ruleset 
